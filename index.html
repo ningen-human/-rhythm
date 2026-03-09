@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>さぼてん剣士 ─ リズムゲーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 背景パーティクル -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- ========== タイトル画面 ========== -->
+  <div id="titleScreen" class="screen active">
+    <img class="title-cactus" src="cactus.png" alt="さぼてん剣士">
+    <h1>さぼてん剣士</h1>
+    <p class="subtitle">～ リズムバトル ～</p>
+
+    <div class="mode-buttons">
+      <button class="modeBtn btn-easy"   onclick="startGame('easy')">
+        🌵 かんたん <span class="lives-tag">❤️×15</span>
+      </button>
+      <button class="modeBtn btn-normal" onclick="startGame('normal')">
+        ⚔️ ふつう <span class="lives-tag">❤️×10</span>
+      </button>
+      <button class="modeBtn btn-hard"   onclick="startGame('hard')">
+        💀 むずかしい <span class="lives-tag">❤️×5</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== ゲーム画面 ========== -->
+  <div id="gameScreen" class="screen">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div id="scoreDisplay">0</div>
+      <div id="comboDisplay"></div>
+      <div id="livesDisplay"></div>
+    </div>
+    <div id="modeBadge"></div>
+
+    <!-- 判定テキスト -->
+    <div id="judgement"></div>
+
+    <!-- フラッシュ -->
+    <div id="flashOverlay"></div>
+
+    <!-- タップガイド -->
+    <div id="tapHint">👆 タップ / クリックで斬る！</div>
+  </div>
+
+  <!-- ========== リザルト画面 ========== -->
+  <div id="resultScreen" class="screen">
+    <div id="resultTitle"></div>
+    <div id="resultScore"></div>
+    <div id="resultStats"></div>
+    <div class="result-buttons">
+      <button id="retryBtn" onclick="retryGame()">🔄 もう一度</button>
+      <button id="menuBtn"  onclick="goToMenu()">🏠 メニューに戻る</button>
+    </div>
+  </div>
+
+  <!-- BGM -->
+  <audio id="bgm" src="bgm.m4a" preload="auto"></audio>
+
+  <script src="game.js"></script>
+</body>
+</html>

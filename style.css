@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=Zen+Dots&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050510;
+  font-family: 'Noto Sans JP', sans-serif;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ===================== BACKGROUND ===================== */
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===================== SCREENS ===================== */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.active { display: flex; }
+
+/* ===================== TITLE SCREEN ===================== */
+#titleScreen {
+  background: radial-gradient(ellipse at 50% 60%, rgba(10,40,10,0.85) 0%, rgba(2,2,12,0.97) 70%);
+}
+
+.title-cactus {
+  width: clamp(130px, 22vw, 210px);
+  margin-bottom: 1.2rem;
+  filter: drop-shadow(0 0 28px rgba(80,255,80,0.55)) drop-shadow(0 0 8px rgba(80,255,80,0.3));
+  animation: floatAnim 3.2s ease-in-out infinite;
+}
+
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50%       { transform: translateY(-14px) rotate(1deg); }
+}
+
+#titleScreen h1 {
+  font-family: 'Zen Dots', cursive;
+  font-size: clamp(2rem, 6vw, 4.2rem);
+  color: #80ff80;
+  text-shadow: 0 0 24px #00ff44, 0 0 56px #00aa22;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.3rem;
+}
+
+#titleScreen .subtitle {
+  font-size: clamp(0.85rem, 2vw, 1.15rem);
+  color: #aaffaa;
+  opacity: 0.75;
+  margin-bottom: 2.8rem;
+  letter-spacing: 0.2em;
+}
+
+.mode-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.modeBtn {
+  width: clamp(220px, 48vw, 340px);
+  padding: 0.95rem 2rem;
+  border: none;
+  border-radius: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  letter-spacing: 0.05em;
+}
+
+.modeBtn:hover  { transform: scale(1.04); }
+.modeBtn:active { transform: scale(0.97); }
+
+.modeBtn .lives-tag {
+  display: inline-block;
+  font-size: 0.72em;
+  opacity: 0.85;
+  margin-left: 0.5em;
+}
+
+.btn-easy {
+  background: linear-gradient(135deg, #145c14, #27ae60);
+  color: #fff;
+  box-shadow: 0 4px 22px rgba(39,174,96,0.45);
+}
+
+.btn-normal {
+  background: linear-gradient(135deg, #0d3a7a, #2980b9);
+  color: #fff;
+  box-shadow: 0 4px 22px rgba(41,128,185,0.45);
+}
+
+.btn-hard {
+  background: linear-gradient(135deg, #7a0d0d, #c0392b);
+  color: #fff;
+  box-shadow: 0 4px 22px rgba(192,57,43,0.45);
+}
+
+/* ===================== GAME SCREEN ===================== */
+#gameScreen {
+  background: transparent;
+  z-index: 20;
+  display: none;
+}
+
+#gameScreen.active { display: block; }
+
+#gameCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  cursor: pointer;
+}
+
+/* HUD */
+#hud {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.72) 0%, transparent 100%);
+  z-index: 30;
+  pointer-events: none;
+}
+
+#scoreDisplay {
+  font-family: 'Zen Dots', cursive;
+  font-size: clamp(1.2rem, 3vw, 1.9rem);
+  color: #ffd700;
+  text-shadow: 0 0 12px rgba(255,215,0,0.55);
+  min-width: 120px;
+}
+
+#comboDisplay {
+  font-family: 'Zen Dots', cursive;
+  font-size: clamp(0.9rem, 2.2vw, 1.3rem);
+  color: #ff9f43;
+  text-shadow: 0 0 12px rgba(255,159,67,0.65);
+  min-width: 130px;
+  text-align: center;
+  transition: color 0.3s;
+}
+
+#livesDisplay {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 260px;
+}
+
+.heart {
+  font-size: clamp(1rem, 2.4vw, 1.4rem);
+  transition: transform 0.3s, opacity 0.3s;
+  line-height: 1;
+}
+
+.heart.lost {
+  opacity: 0.18;
+  transform: scale(0.75);
+}
+
+/* 判定テキスト */
+#judgement {
+  position: fixed;
+  left: 50%;
+  top: 38%;
+  transform: translateX(-50%);
+  font-family: 'Zen Dots', cursive;
+  font-size: clamp(1.6rem, 5.5vw, 3.4rem);
+  font-weight: 900;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0;
+  text-align: center;
+  letter-spacing: 0.04em;
+  transition: opacity 0.25s;
+}
+
+/* モードバッジ */
+#modeBadge {
+  position: fixed;
+  top: 68px;
+  right: 18px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+  z-index: 31;
+  pointer-events: none;
+  letter-spacing: 0.1em;
+}
+
+.badge-easy   { background: rgba(39,174,96,0.22);  color: #2ecc71; border: 1px solid #2ecc71; }
+.badge-normal { background: rgba(41,128,185,0.22); color: #3498db; border: 1px solid #3498db; }
+.badge-hard   { background: rgba(192,57,43,0.22);  color: #e74c3c; border: 1px solid #e74c3c; }
+
+/* フラッシュオーバーレイ */
+#flashOverlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+/* タップヒント */
+#tapHint {
+  position: fixed;
+  bottom: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #7fff7f;
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  animation: pulseAnim 1.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 35;
+  display: none;
+  white-space: nowrap;
+  text-shadow: 0 0 12px #00ff44;
+}
+
+@keyframes pulseAnim {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+/* ===================== RESULT SCREEN ===================== */
+#resultScreen {
+  background: radial-gradient(ellipse at 50% 45%, rgba(15,35,15,0.92) 0%, rgba(2,2,12,0.98) 70%);
+  gap: 0.4rem;
+}
+
+#resultTitle {
+  font-family: 'Zen Dots', cursive;
+  font-size: clamp(2rem, 8vw, 5rem);
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.06em;
+}
+
+#resultScore {
+  font-family: 'Zen Dots', cursive;
+  font-size: clamp(1.2rem, 4vw, 2.6rem);
+  color: #ffd700;
+  text-shadow: 0 0 18px rgba(255,215,0,0.5);
+  margin-bottom: 0.4rem;
+}
+
+#resultStats {
+  color: #aaa;
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  margin-bottom: 1.8rem;
+  text-align: center;
+  line-height: 2;
+}
+
+.result-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#retryBtn {
+  padding: 0.95rem 3rem;
+  background: linear-gradient(135deg, #27ae60, #145c14);
+  border: none;
+  border-radius: 13px;
+  color: #fff;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(1rem, 2.4vw, 1.3rem);
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 22px rgba(39,174,96,0.45);
+  transition: transform 0.15s;
+}
+
+#retryBtn:hover  { transform: scale(1.05); }
+#retryBtn:active { transform: scale(0.97); }
+
+#menuBtn {
+  padding: 0.75rem 2.4rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 13px;
+  color: #ddd;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#menuBtn:hover { background: rgba(255,255,255,0.18); }
